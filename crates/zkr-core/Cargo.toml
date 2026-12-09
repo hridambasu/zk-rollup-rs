@@ -1,0 +1,26 @@
+[package]
+name = "zkr-core"
+description = "Native primitives and L2 state machine for the zkr zk-rollup: Poseidon, BabyJubJub Schnorr signatures, sparse Merkle tree"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+ark-ff = { workspace = true, features = ["std"] }
+ark-ec = { workspace = true, features = ["std"] }
+ark-std = { workspace = true, features = ["std"] }
+ark-bn254 = { workspace = true, features = ["std"] }
+ark-ed-on-bn254 = { workspace = true, features = ["std"] }
+ark-crypto-primitives = { workspace = true, features = ["std"] }
+sha2.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+rand_chacha.workspace = true
+
+[lints]
+workspace = true

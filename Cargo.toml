@@ -1,0 +1,61 @@
+[workspace]
+resolver = "2"
+members = ["crates/zkr-core"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Hridam Basu <hridam.basu@gmail.com>"]
+repository = "https://github.com/hridambasu/zk-rollup-rs"
+keywords = ["zk-rollup", "zero-knowledge", "groth16", "arkworks", "ethereum"]
+categories = ["cryptography"]
+
+[workspace.dependencies]
+# Internal crates
+zkr-core = { path = "crates/zkr-core" }
+zkr-circuits = { path = "crates/zkr-circuits" }
+zkr-prover = { path = "crates/zkr-prover" }
+
+# arkworks
+ark-ff = { version = "0.5", default-features = false }
+ark-ec = { version = "0.5", default-features = false }
+ark-std = { version = "0.5", default-features = false }
+ark-serialize = { version = "0.5", default-features = false, features = ["derive"] }
+ark-bn254 = { version = "0.5", default-features = false, features = ["curve"] }
+ark-ed-on-bn254 = { version = "0.5", default-features = false }
+ark-relations = { version = "0.5", default-features = false }
+ark-r1cs-std = { version = "0.5", default-features = false }
+ark-crypto-primitives = { version = "0.5", default-features = false, features = ["sponge"] }
+ark-groth16 = { version = "0.5", default-features = false }
+ark-snark = { version = "0.5", default-features = false }
+
+# General purpose
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+hex = "0.4"
+rand_chacha = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+
+[workspace.lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# Field and curve arithmetic is unusably slow without optimisations, so
+# dependencies are always optimised, even in debug and test builds.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+debug-assertions = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
