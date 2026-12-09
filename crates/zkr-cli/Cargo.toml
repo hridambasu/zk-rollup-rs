@@ -1,0 +1,28 @@
+[package]
+name = "zkr-cli"
+description = "Command line interface of the zkr zk-rollup: setup, demo and Solidity artifact generation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[[bin]]
+name = "zkr"
+path = "src/main.rs"
+
+[dependencies]
+zkr-core.workspace = true
+zkr-circuits.workspace = true
+zkr-prover.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+rand_chacha.workspace = true
+rand_core = { version = "0.6", features = ["getrandom"] }
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
