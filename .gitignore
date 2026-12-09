@@ -1,0 +1,12 @@
+# Rust
+/target
+
+# Keys written by `zkr setup`
+/keys
+*.pk
+*.vk
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
