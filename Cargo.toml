@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/zkr-core"]
+members = ["crates/zkr-core", "crates/zkr-circuits"]
 
 [workspace.package]
 version = "0.1.0"
